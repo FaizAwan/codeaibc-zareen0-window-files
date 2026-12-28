@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Files — Files & Folders Manage Karein | File Organizer Demo</title>
+<meta name="description" content="Window Files: apni files aur folders ko asani se manage karein. Demo file manager, File Explorer guide, shortcuts aur safety tips Roman Urdu mein.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eef3fb;color:#17233b;line-height:1.55}
+header{background:#0b2f5e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:9}
+.logo{font-weight:900;font-size:21px}.logo span{color:#4cc2ff}nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:700}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}.hero{background:linear-gradient(135deg,#0b2f5e,#0078d4 65%,#00a4a6);color:#fff;border-radius:22px;padding:38px 30px;text-align:center}
+.hero h1{margin:0 0 12px;font-size:clamp(27px,4.8vw,44px);line-height:1.18}.hero p{font-size:18px;max-width:780px;margin:auto}.icons{font-size:50px;margin-bottom:10px}.icons span{display:inline-block;background:#ffffff26;border-radius:18px;padding:8px 16px;margin:0 5px}
+.note{background:#fff8dd;border:1px solid #ecd27a;border-radius:13px;padding:15px 17px;margin:18px 0;font-weight:650}
+section{background:#fff;border-radius:20px;padding:26px;margin:20px 0;box-shadow:0 6px 22px #0b2f5e12}h2{margin-top:0;color:#0b2f5e;font-size:28px}
+.folders{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}.folder{color:#17233b;border:2px solid #d7e5f7;background:#f6faff;border-radius:15px;padding:17px;text-align:center;cursor:pointer;font:inherit}.folder.active{border-color:#0078d4;background:#e3f0fd}.folder .fi{font-size:38px}.folder b{display:block}.folder small{color:#5a6b85}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:11px;align-items:end}label{font-weight:800;font-size:14px}input,select{width:100%;padding:11px;border:1px solid #b9c6da;border-radius:10px;font:inherit;margin-top:4px;background:#fff}
+button{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer;background:#0078d4;color:#fff}.danger{background:#b42318}.grey{background:#e8edf5;color:#17233b}.small{padding:6px 11px;font-size:13px}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:11px;margin:16px 0}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:10px;border-bottom:1px solid #e2e8f2;text-align:left}th{background:#0b2f5e;color:#fff}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}.sum{background:#f0f6ff;border-radius:14px;padding:16px;text-align:center}.sum b{font-size:26px;display:block;color:#0b2f5e}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#f6faff;border:1px solid #d7e5f7;border-radius:15px;padding:18px}.card h3{margin:0 0 7px;color:#0b2f5e}.card p{margin:0;color:#43536b}
+kbd{background:#17233b;color:#fff;border-radius:6px;padding:2px 9px;font-family:monospace;font-weight:700}
+details{border:1px solid #e3e8f2;border-radius:13px;padding:15px 17px;margin:10px 0}summary{font-weight:900;cursor:pointer;color:#0b2f5e}
+footer{text-align:center;color:#5a6b85;padding:24px}
+@media(max-width:900px){.folders,.summary{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.tools,.form{grid-template-columns:1fr}nav a{margin:0 12px 0 0}.icons{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🪟 Window <span>Files</span></div><nav><a href="#manager">File Manager Demo</a><a href="#guide">Guide</a><a href="#shortcuts">Shortcuts</a><a href="#faq">FAQ</a></nav></header>
+<main class="wrap">
+<div class="hero"><div class="icons"><span>📁</span><span>📄</span><span>🖼️</span><span>🎬</span></div><h1>Window Files — apni files aur folders ko asani se manage karein</h1><p>Documents, pictures, videos aur downloads ko saaf suthra rakhein. Neeche demo file manager try karein aur File Explorer ki mukammal rehnumai parhein — sab asaan Roman Urdu mein.</p></div>
+<div class="note">ℹ️ Note: Ye sample / demo website hai. Neeche wala file manager sirf is browser mein chalta hai aur data sirf isi browser ke localStorage mein save hota hai. Browser se aap ke asal computer ki files access <b>nahi</b> hoti — yahan sirf file ke naam likh kar practice/organize kar sakte hain.</div>
+<section id="manager"><h2>🗂️ Demo File Manager</h2><p>Folder chunein, file add karein, search aur filter karein:</p>
+<div class="folders" id="folderGrid"></div>
+<form id="addForm" class="form">
+<label>File Ka Naam *<input id="fName" required placeholder="e.g. CV-Ahmed.pdf"></label>
+<label>Type<select id="fType"><option>Document</option><option>Picture</option><option>Video</option><option>Music</option><option>ZIP</option><option>Other</option></select></label>
+<label>Size (MB)<input id="fSize" type="number" min="0" step="0.1" value="1"></label>
+<label>Folder<select id="fFolder"><option>Documents</option><option>Pictures</option><option>Videos</option><option>Downloads</option></select></label>
+<button type="submit">➕ File Add Karein</button></form>
+<div class="tools"><input id="q" placeholder="🔍 File search karein naam se…" aria-label="Search files">
+<select id="filterType" aria-label="Filter by type"><option value="">Sab Types</option><option>Document</option><option>Picture</option><option>Video</option><option>Music</option><option>ZIP</option><option>Other</option></select></div>
+<div class="summary"><div class="sum"><b id="sTotal">0</b>Total Files</div><div class="sum"><b id="sSize">0 MB</b>Total Size</div><div class="sum"><b id="sFolder">All</b>Selected Folder</div><div class="sum"><b id="sShown">0</b>Dikhai De Rahi</div></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>Type</th><th>Folder</th><th>Size</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" style="display:none;font-weight:700">Koi file nahi mili. Search/filter badlein ya upar se file add karein.</p></section>
+<section id="guide"><h2>📖 File Explorer Guide</h2><div class="grid">
+<div class="card"><h3>🗂️ File Explorer Kese Kholein</h3><p>Taskbar par peelay folder wale icon par click karein, ya keyboard par <kbd>Win</kbd> + <kbd>E</kbd> dabayein. Left side par Documents, Pictures, Downloads waghera nazar aayenge.</p></div>
+<div class="card"><h3>📁 Folder Banana</h3><p>Jahan folder banana hai wahan khaali jagah par right-click karein → <b>New → Folder</b> → naam likh kar Enter dabayein. Har kaam ka alag folder rakhein, jaise "CV", "Photos 2026".</p></div>
+<div class="card"><h3>✏️ Rename Karna</h3><p>File par click karke <kbd>F2</kbd> dabayein, naya naam likhein aur Enter karein. Naam saaf rakhein, jaise "Bijli-Bill-Dec-2026.pdf".</p></div>
+<div class="card"><h3>📋 Copy / Move Karna</h3><p>Copy ke liye <kbd>Ctrl</kbd>+<kbd>C</kbd> phir doosri jagah <kbd>Ctrl</kbd>+<kbd>V</kbd>. Move (kat kar le jana) ke liye <kbd>Ctrl</kbd>+<kbd>X</kbd> phir <kbd>Ctrl</kbd>+<kbd>V</kbd>.</p></div>
+<div class="card"><h3>🗜️ ZIP Banana</h3><p>Files select karke right-click → <b>Send to → Compressed (zipped) folder</b> (Windows 11 mein Compress to ZIP). ZIP email/WhatsApp par bhejna asaan hota hai.</p></div>
+<div class="card"><h3>🗑️ Recycle Bin</h3><p>Delete ki hui file pehle Recycle Bin mein jati hai. Galti se delete ho jaye to Recycle Bin khol kar file par right-click → <b>Restore</b> karein.</p></div>
+<div class="card"><h3>💾 Backup — USB / Cloud</h3><p>Zaroori files ki ek copy USB mein aur ek Google Drive/OneDrive par rakhein. Computer kharab ho jaye to bhi files mehfooz rahein gi.</p></div>
+<div class="card"><h3>🔍 File Dhundna</h3><p>File Explorer ke upar right kone mein search box hai — file ka naam likhein. Yaad na ho to type likhein, jaise <b>*.pdf</b> se saari PDF files aa jayengi.</p></div>
+<div class="card"><h3>🧹 Downloads Saaf Rakhein</h3><p>Downloads folder mein sab kuch jama ho jata hai. Haftay mein ek dafa zaroori files ko un ke folder mein move karein aur baqi delete kar dein.</p></div></div>
+<h2 style="margin-top:28px">📄 File Types Samjhein</h2><div class="grid">
+<div class="card"><h3>📕 PDF</h3><p>Documents, bills, books aur forms ke liye. Har computer/mobile par ek jaisi khulti hai, badli nahi ja sakti asaani se.</p></div>
+<div class="card"><h3>📘 DOCX</h3><p>Microsoft Word ki file — CV, letter aur assignment likhne ke liye, baad mein edit ho sakti hai.</p></div>
+<div class="card"><h3>🖼️ JPG / PNG</h3><p>Photos aur pictures. JPG aam photos ke liye, PNG logo/screenshot ke liye behtar hai.</p></div>
+<div class="card"><h3>🎬 MP4</h3><p>Video file — mobile aur computer dono par chalti hai, size aam tor par bara hota hai.</p></div>
+<div class="card"><h3>🎵 MP3</h3><p>Music aur audio ki file, size chhota hota hai.</p></div>
+<div class="card"><h3>🗜️ ZIP</h3><p>Kayi files ko ek band packet mein rakhna — bhejne aur backup ke liye mufeed.</p></div></div></section>
+<section id="shortcuts"><h2>⌨️ Zaroori Shortcuts</h2><div class="tablewrap"><table><thead><tr><th>Shortcut</th><th>Kaam</th></tr></thead><tbody>
+<tr><td><kbd>Win</kbd> + <kbd>E</kbd></td><td>File Explorer kholna</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td><td>Copy karna</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>X</kbd></td><td>Cut karna (move ke liye)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd></td><td>Paste karna</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo — aakhri kaam wapas lena</td></tr>
+<tr><td><kbd>F2</kbd></td><td>Rename karna</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>A</kbd></td><td>Sab files select karna</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Recycle Bin mein bhejna</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Delete</kbd></td><td>Hamesha ke liye delete (ehtiyat se!)</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>Tab</kbd></td><td>Khuli windows ke darmiyan badalna</td></tr></tbody></table></div></section>
+<section><h2>🔐 Safety Tips</h2><div class="grid">
+<div class="card"><h3>🚫 Unknown Files Na Kholein</h3><p>Email ya WhatsApp par aayi ajnabi file (khaas tor par .exe) na kholein — virus ho sakta hai.</p></div>
+<div class="card"><h3>🛡️ Antivirus ON Rakhein</h3><p>Windows Security (Defender) ko update aur ON rakhein, waqt par scan karte rahein.</p></div>
+<div class="card"><h3>💾 Backup Lazmi</h3><p>CNIC, degree, photos jaisi zaroori files ka backup USB aur cloud dono par rakhein.</p></div></div></section>
+<section id="faq"><h2>❓ Aam Sawal (FAQ)</h2>
+<details><summary>Kya ye website meri asal computer files khol sakti hai?</summary><p>Nahi. Browser se aap ke computer ki files access nahi hoti. Upar wala demo sirf file ke naam likh kar organize karne ki practice hai, data sirf isi browser mein save hota hai.</p></details>
+<details><summary>Galti se file delete ho gayi, wapas kese milegi?</summary><p>Desktop par Recycle Bin kholein, file par right-click karke Restore karein. Agar Recycle Bin bhi khaali kar diya tha to backup (USB/cloud) se hi milegi — is liye backup zaroori hai.</p></details>
+<details><summary>Computer slow hai, files ki wajah se ho sakta hai?</summary><p>Ji, disk (khaas tor par C drive) bhar jaye to computer slow ho jata hai. Bari videos Downloads se hata kar doosri drive/USB mein rakhein aur Recycle Bin khaali karein.</p></details>
+<details><summary>File ka size MB aur GB mein kya farq hai?</summary><p>1 GB = takreeban 1000 MB. Aam photo 2–5 MB, gana 3–5 MB, aur lambi video kai GB ki ho sakti hai.</p></details></section>
+</main>
+<footer>Window Files — apni files aur folders ko asani se manage karein.<br>Sample demo: data sirf isi browser ke localStorage mein save hota hai, asal computer files access nahi hoti.</footer>
+<script>
+var KEY='windowFilesDemoV1';
+var FOLDERS=[['Documents','📄'],['Pictures','🖼️'],['Videos','🎬'],['Downloads','⬇️']];
+var ICONS={Document:'📄',Picture:'🖼️',Video:'🎬',Music:'🎵',ZIP:'🗜️',Other:'📦'};
+var samples=[
+{id:1,name:'Sample-CV.pdf',type:'Document',folder:'Documents',size:0.4},
+{id:2,name:'Sample-Photo.jpg',type:'Picture',folder:'Pictures',size:3.2},
+{id:3,name:'Sample-Video.mp4',type:'Video',folder:'Videos',size:240},
+{id:4,name:'Sample-Notes.docx',type:'Document',folder:'Documents',size:0.1},
+{id:5,name:'Sample-Song.mp3',type:'Music',folder:'Downloads',size:4.5},
+{id:6,name:'Sample-Backup.zip',type:'ZIP',folder:'Downloads',size:85}];
+var files;try{files=JSON.parse(localStorage.getItem(KEY))||samples.slice()}catch(e){files=samples.slice()}
+var selFolder='All';
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(files))}catch(e){}}
+function fmtSize(mb){return mb>=1000?(mb/1000).toFixed(2)+' GB':(Math.round(mb*10)/10)+' MB'}
+function render(){
+ $('folderGrid').innerHTML='<button type="button" class="folder'+(selFolder==='All'?' active':'')+'" onclick="pickFolder(\'All\')"><span class="fi">🗂️</span><b>Sab Folders</b><small>'+files.length+' files</small></button>'+FOLDERS.map(function(f){var n=files.filter(function(x){return x.folder===f[0]}).length;return '<button type="button" class="folder'+(selFolder===f[0]?' active':'')+'" onclick="pickFolder(\''+f[0]+'\')"><span class="fi">'+f[1]+'</span><b>'+f[0]+'</b><small>'+n+' files</small></button>'}).join('');
+ var q=$('q').value.trim().toLowerCase(),t=$('filterType').value;
+ var list=files.filter(function(f){return(selFolder==='All'||f.folder===selFolder)&&(!t||f.type===t)&&(!q||f.name.toLowerCase().includes(q))});
+ $('sTotal').textContent=files.length;
+ $('sSize').textContent=fmtSize(files.reduce(function(a,f){return a+(+f.size||0)},0));
+ $('sFolder').textContent=selFolder;
+ $('sShown').textContent=list.length;
+ $('empty').style.display=list.length?'none':'block';
+ $('rows').innerHTML=list.map(function(f){return '<tr><td>'+(ICONS[f.type]||'📦')+' <b>'+esc(f.name)+'</b></td><td>'+esc(f.type)+'</td><td>📁 '+esc(f.folder)+'</td><td>'+fmtSize(+f.size||0)+'</td><td><button class="small danger" onclick="delFile('+f.id+')">Delete</button></td></tr>'}).join('');}
+window.pickFolder=function(f){selFolder=f;render();};
+window.delFile=function(id){files=files.filter(function(f){return f.id!==id});save();render();};
+$('addForm').onsubmit=function(e){e.preventDefault();
+ var name=$('fName').value.trim();if(!name){alert('File ka naam likhein.');return}
+ files.unshift({id:Date.now(),name:name,type:$('fType').value,folder:$('fFolder').value,size:parseFloat($('fSize').value)||0});
+ save();$('fName').value='';render();};
+$('q').addEventListener('input',render);
+$('filterType').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
